@@ -9,7 +9,7 @@ What independent reviews caught that the scripts did not. Each entry is a genera
 - A ratio, rate or "gap closed" needs a stated floor and denominator; give the chance level or the zero point it is measured from.
 - A conversion between two conventions (a gate and one minus the gate, two bias forms) covers every term: weights and biases.
 - A rounded number is written with ≈, and a worked row that uses rounded inputs says its result comes from the unrounded values. "5 × (−0.664 + 0.956) = 1.461" is false as written; the shown operands give 1.460.
-- Every equation the text discusses by number is displayed, and equations that leave out terms (biases) say so beside them; the worked example states the value it uses for those terms.
+- Every equation the text discusses is displayed, and equations that leave out terms (biases) say so beside them; the worked example states the value it uses for those terms.
 - A toy example with sizes different from the paper says so and gives the paper's sizes.
 - A value solved from an approximate balance keeps the ≈ and names its assumptions. When the exact solution is short, show it beside the approximation: |g| = ελ|θ|/(1 − λ|θ|), which the paper approximates as ελ|θ|.
 - A statement about which values lie between two others is checked at its own endpoints. "Nothing can be stored between the fp32 neighbours of 1" forgets 1 itself.
@@ -49,4 +49,4 @@ What independent reviews caught that the scripts did not. Each entry is a genera
 ## Diagrams and layout
 
 - An intuition diagram's causal chain holds in the boundary case it names. Identical inputs through identical arithmetic round identically, so a residual at equal inputs needs its real cause in the diagram (two different orders of operations).
-- When added text pushes a guide over its cap, remove repetition across parts first (limitations against weaknesses, a reflection question asked twice), before shrinking figures or type.
+- When added text pushes a guide over its cap, remove repetition across parts first (limitations against weaknesses, a logical question asked twice), before shrinking figures or type.

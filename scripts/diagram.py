@@ -2,9 +2,11 @@
 
 Usage: python3 -I diagram.py DIAGRAM.mmd OUT.svg
 Runs @mermaid-js/mermaid-cli 12.0.0 through npx (fetched once into the npm cache; Puppeteer's own browser download is
-skipped). Labels are plain SVG text, so the file renders inside an <img>, in the guide's font. Needs Node and Chrome.
+skipped). Labels are plain SVG text, so the file renders inside an <img>, in the guide's font. Each <text> gets
+xml:space="preserve", so renderers other than browsers keep the space between words. Needs Node and Chrome.
 It supplies the guide's shared classes (kept, changed, problem, new, part, ext, boundary): see CLASSES below.
 Exit code 1 when rendering fails, the SVG has no text labels, or its labels print below 7 pt at full column width.
+Warns when the diagram is taller than 0.8 of its width.
 """
 import json, os, re, shutil, subprocess, sys, tempfile
 src, out = sys.argv[1], sys.argv[2]
@@ -40,6 +42,9 @@ if run.returncode != 0 or not os.path.exists(out):
     err = re.search(r'^.*Error\b.*(?:\n.*){0,3}', run.stderr, re.M)
     sys.exit(err[0] if err else (run.stdout[-800:] + run.stderr[-800:]))
 svg = open(out, encoding='utf-8').read()
+# Mermaid starts each word's <tspan> with its space; renderers other than browsers drop that space unless it is preserved.
+svg = re.sub(r'<text\b(?![^>]*xml:space)', '<text xml:space="preserve"', svg)
+open(out, 'w', encoding='utf-8').write(svg)
 # An HTML label (foreignObject) does not render inside an <img>, so every label must be SVG text.
 if '<foreignObject' in svg or '<text' not in svg:
     sys.exit(f'{out}: {svg.count("<foreignObject")} HTML labels, {svg.count("<text")} SVG text labels; every label must be SVG text')
@@ -47,6 +52,10 @@ print(f'{out}: {len(svg):,} bytes, {svg.count("<text")} text labels')
 # The guide scales the SVG to at most its column, 527 pt on A4 with 12 mm margins: labels must still print near body size.
 import re
 width = float(re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+)', svg)[1]); px = float(re.search(r'font-size:\s*([\d.]+)px', svg)[1])
+# A Markdown or HTML reader scales the SVG to the column width, so a tall diagram fills the screen.
+height = float(re.search(r'viewBox="[\d.\-]+ [\d.\-]+ [\d.]+ ([\d.]+)', svg)[1])
+if height / width > 0.8:
+    print(f'{out}: warning: height/width is {height / width:.2f}, above 0.8; lay out a long flow as two LR rows')
 if px * 527 / width < 7:
     sys.exit(f'{out}: labels print at {px * 527 / width:.1f} pt even at full column width; need 7 pt or more. '
              'Raise "fontSize" in the %%{init}%% line, or use fewer boxes per row')

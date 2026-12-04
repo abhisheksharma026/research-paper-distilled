@@ -4,6 +4,8 @@ A Claude Code skill that turns one research paper, or one technical web article,
 
 The guide covers the claim, the method, each derivation worked one step at a time, the source's own figures and tables, the metrics, the limits and the key references. Before delivery, scripts check every number, quote and calculation against the source. They also check every link and cross-reference in the guide.
 
+It can also make a narrated, captioned explainer video of about two minutes, drawn with Manim. The video is built from the source itself or from its finished guide; the skill asks which.
+
 The skill handles three kinds of source:
 
 - **Research papers**: a PDF or an arXiv link. The skill picks a mode from the paper's main contribution: empirical, theory, survey, systems or method.
@@ -61,6 +63,9 @@ flowchart LR
 | poppler (`pdftotext`, `pdftoppm`, `pdfinfo`) | reads and crops PDF pages | `pdftotext -v` |
 | Google Chrome or Chromium | prints the guide and web pages to PDF | see the note below |
 | Node.js 22.13 or later, with `npx` | diagrams and Markdown parts | `node --version` |
+| ffmpeg (videos only) | narration lengths, audio checks, frames | `ffmpeg -version` |
+| Manim Community (videos only) | draws and renders the video, in its own Python virtual environment | `manim --version` |
+| LaTeX (optional, videos only) | typeset formulas in the video; without it, formulas are plain text | `latex --version` |
 
 Install poppler with `brew install poppler` on macOS, or `sudo apt-get install poppler-utils` on Debian and Ubuntu.
 
@@ -115,6 +120,10 @@ On the first run, the skill asks three questions. It saves the answers in `~/.co
 
 The file holds your choices only, never a key or a token. To change a choice, edit the file or ask the skill. The skill writes review lessons from your own guides to `~/.config/research-paper-distilled/review-findings.md`. Both files stay on your machine, and this repository never contains them.
 
+### Your own style
+
+The skill's writing rules are defaults, and each user can change them. When you comment on a guide, the skill fixes the guide, logs the comment in `~/.config/research-paper-distilled/feedback.md`, and later proposes a rule for your `preferences.md` in the same folder. A rule becomes active only after you approve it, and from then on every new guide follows it. A preference can change style and layout, never the checks on numbers, claims and quotes. `references/preferences.md` describes the loop. Like the config, these files stay on your machine and are never part of this repository.
+
 ## Use
 
 Ask for a guide in plain words and name the source:
@@ -122,9 +131,10 @@ Ask for a guide in plain words and name the source:
 ```text
 Make a study guide of arXiv 1706.03762.
 Distill https://blog.cloudflare.com/eliminating-hardware-with-load-balancing-and-cloudflare-one/ for a junior software engineer.
+Make a two-minute explainer video of arXiv 1706.03762.
 ```
 
-The skill asks four intake questions: the length, the reader, the pilot and the depth of the review. The pilot is a short sample of two or three parts that you approve before the full build. Then the skill shows a plan for you to approve. It builds the guide one part at a time and runs the checks. At the end, it gives you the paths of the PDF and of its HTML source.
+The skill first asks what to make: a guide, a guide and a video, or a video only. For a video, it also asks whether to build it from the guide or from the source. For a guide, it then asks four intake questions: the length, the reader, the pilot and the depth of the review. The pilot is a short sample of two or three parts that you approve before the full build. Then the skill shows a plan for you to approve. It builds the guide one part at a time and runs the checks. At the end, it gives you the paths of the PDF and of its HTML source.
 
 Start each guide in a new session. A long session makes every later step more expensive.
 
@@ -163,9 +173,11 @@ Neither step deletes your settings or your review lessons. To remove them too, d
 | `SKILL.md` | the workflow and the guide contract that Claude follows |
 | `references/` | the rules that each step reads: intake, modes, writing, voice, layout, evidence, verification |
 | `scripts/` | the fetchers, the extractors, the build and the checks; each script lists its inputs at the top |
-| `assets/` | the part skeletons and the guide stylesheet |
+| `assets/` | the part skeletons, the guide stylesheet, and the video brief template and base scene |
 | `.claude-plugin/` | the plugin manifest and the marketplace file that the plugin install reads |
 
 ## License
 
 MIT. See `LICENSE`.
+
+The license covers the skill, not the sources it reads. The skill assumes that you already hold a licensed copy of each source you give it (downloaded, bought or provided through your institution), or that the source is freely available for academic use. A guide shows the source's figures and short passages for personal study, and credits each source in its references. Check the source's terms before you share or publish a guide.
