@@ -15,7 +15,7 @@ A rewrite in this voice grows the prose by 6 to 10%. If the guide was near its p
 
 ## The brief for each agent
 
-- **Read** `references/voice.md` (the order of explanation, the sentence rules, and how the voice lands on each part of a guide) and the "Style" and "Why:" sections of `references/writing.md`.
+- **Read** `references/core.md` first, then `references/voice.md` (the order of explanation, the sentence rules, and how the voice lands on each part of a guide) and the "Style" and "Why:" sections of `references/writing.md`. Give each agent its own part and the user's active preferences, not the whole feedback log.
 - **Change** only the prose: the problem first, then "In short" and the cost; terms defined by role; signposts with one job each; bold opening claims in results and summaries; paired contrasts with the same shape; one to three sentences per paragraph; a short lead before each results section's figures.
 - **Keep byte for byte:** every `<math>`, `<table>`, `<figure>`, `<img>`, `<pre>`, caption (`div.cap`), dataset item (`div.ex`) and include line; every `h2`, `h3` and `h4`, and every section id; the markup kinds (`box math`, `box note`, `card`, `snap`, `check`, `answer`, `question`, `a`) and the bold card labels.
 - **Keep every fact:** every number, `[p. N]` reference and quoted passage in the old prose. Add no fact, number, claim or source.

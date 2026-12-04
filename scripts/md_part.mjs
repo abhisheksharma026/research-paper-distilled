@@ -111,7 +111,7 @@ const open = `<section class="part" id="${id}">\n<h2>${md.parseInline(named ? na
 let html = md.parser(tokens);
 html = html.replace(/<table>/g, '<table class="t">');
 // Answer spans are built only for a "::: check" block; a hand-written <div class="check"> would lose them silently.
-if (/<div class="check">[\s\S]*?<li><strong>/.test(html)) throw new Error('write the reflection questions as a "::: check" block, not as raw HTML');
+if (/<div class="check">[\s\S]*?<li><strong>/.test(html)) throw new Error('write the logical questions as a "::: check" block, not as raw HTML');
 const out = `${open}${html}</section>\n`;
 const opened = (out.match(/<div\b/g) || []).length, closed = (out.match(/<\/div>/g) || []).length;
 if (opened !== closed) throw new Error(`${opened} <div> but ${closed} </div>: a ::: block is not closed`);

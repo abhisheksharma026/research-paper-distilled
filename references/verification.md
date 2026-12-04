@@ -14,7 +14,7 @@ Run all of these after the full build, again after the review fixes, and the lin
 | Number wording | the READ list of `audit_links.py`: a percentage without "points" or "relative", "significant" with no test or repeated runs, "best" with no metric direction | each READ line fixed, or confirmed against the paper |
 | Build | `scripts/build.py` | within the page cap; the title prints at true size; the page count is stable across both passes |
 | Crops | `scripts/crop.py` | no "TOUCHES BOX EDGE"; the crop count matches the plan |
-| Diagrams | `scripts/diagram.py`, then `scripts/audit_links.py` | every label is SVG text (HTML labels do not render in an image) and prints at 7 pt or more; the overview diagram opens Part 1; each intuition diagram comes before its subsection's math; no symbols or Part, Math or section labels; boxes in reading order; each box traces to the paper |
+| Diagrams | `scripts/diagram.py`, then `scripts/audit_links.py` | every label is SVG text (HTML labels do not render in an image) and prints at 7 pt or more; the overview diagram opens Part 1; each intuition diagram comes before its subsection's math; no symbols in the overview and intuition diagrams, and no Part, Math or section labels in any diagram; boxes in reading order; each box traces to the paper |
 | Coverage | Compare the guide with the plan, section by section | every section covered, summarized, or omitted with its reason, including related work, the conclusion and the appendices that define data, metrics or prompts |
 | Reader questions | `scripts/check_questions.py` on `WORK/questions.json` | every lens has 3 to 5 questions; each question and follow-up lands in a real subsection; each answer's phrase is on its page; each question the paper does not answer is said so where it lands |
 | Visual | `scripts/render_spreads.py` at its default 80 dpi, then look at each spread; after a rebuild, only the spreads whose pages changed | no clipped formula, overflow, stranded heading or empty half page |
@@ -59,7 +59,10 @@ does a comparison change one thing only, is every library parameter that combine
 (d) every equation in the source's images transcribed, one line per line; (e) teaching order and important
 omissions; (f) duplication, and text too dense or simplified until wrong; (g) numbering, cross-references,
 labels and verbatim captions. Also check each class listed in references/review-findings.md and in ~/.config/research-paper-distilled/review-findings.md when it exists.
+STRICTNESS: zero tolerance, no false alarms. Report a finding only with its exact quote, the rule it breaks, and
+the evidence: a recomputation, a counter-example, or the missing condition and why the claim fails without it.
+Do not report a matter of taste. Count words with each formula as one word, and give the count.
 REPORT: verdict first (ready / ready after changes / not ready); then ranked findings, each major or minor, with
-location, evidence quoted from the paper with its page, and replacement text; then what was found clean;
-at most 1,500 words.
+location, evidence quoted from the paper with its page, and replacement text; then what was found clean,
+with every number recomputed; at most 1,500 words.
 ```

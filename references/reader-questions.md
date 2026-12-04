@@ -15,6 +15,8 @@ A request for "questions about the paper" gives shallow, generic questions. Ask 
 
 Map each question to the subsection that will answer it (its anchor, such as `sec-2-4`), or mark it "not in the paper". Put this table in the plan. A question with no home is a gap in the plan.
 
+Where the paper has such steps, the newcomer's questions include the ones that recur at derivations: what exactly cannot be done, where a section rests on an impossibility; why the same value appears again, where an unknown reappears on both sides; and which kind of chance a weight is, where a derivation averages over two kinds.
+
 ## 2. The grounded follow-up pass (step 4, after the full build, at full review depth)
 
 For each critical section, take the lens questions that land in it as the opening questions. Send them to a fresh agent that reads only the paper's page text (`WORK/pages`) and the cited works that were read, never the guide. The agent answers each question with its page and a short phrase copied from that page, or says that the paper does not say. After each answer, it asks the one follow-up question a reader would ask next, and answers it the same way.

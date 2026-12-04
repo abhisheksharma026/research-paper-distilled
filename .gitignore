@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 # Personal settings and review history live in ~/.config/research-paper-distilled/, never here.
 config.json
+# A user's own feedback log, preferences and proposals, in case a copy lands here by mistake.
+/*feedback*.md
+/preferences*.md
+/skill-proposals*.md
