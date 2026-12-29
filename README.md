@@ -106,6 +106,15 @@ Clone the repository into your personal skills folder. The skill then works in e
 git clone https://github.com/abhisheksharma026/research-paper-distilled.git ~/.claude/skills/research-paper-distilled
 ```
 
+Then install the small agent type that writes the parts. Without it the skill still works, but each part writer uses more tokens:
+
+```bash
+mkdir -p ~/.claude/agents
+cp ~/.claude/skills/research-paper-distilled/agents/guide-part-writer.md ~/.claude/agents/
+```
+
+The plugin install needs no such step.
+
 To use the skill in one project only, clone it into the `.claude/skills/research-paper-distilled` folder of that project.
 
 After either install, start a new Claude Code session. The skill shows in the list of available skills as `research-paper-distilled`.
@@ -152,6 +161,8 @@ To update the plain skill, run:
 
 ```bash
 git -C ~/.claude/skills/research-paper-distilled pull
+mkdir -p ~/.claude/agents
+cp ~/.claude/skills/research-paper-distilled/agents/guide-part-writer.md ~/.claude/agents/
 ```
 
 ## Uninstall
@@ -162,7 +173,7 @@ To remove the plugin, run:
 claude plugin uninstall research-paper-distilled@research-paper-distilled
 ```
 
-To remove the plain skill, delete the `~/.claude/skills/research-paper-distilled` folder.
+To remove the plain skill, delete the `~/.claude/skills/research-paper-distilled` folder and `~/.claude/agents/guide-part-writer.md`.
 
 Neither step deletes your settings or your review lessons. To remove them too, delete `~/.config/research-paper-distilled/`.
 
@@ -173,6 +184,7 @@ Neither step deletes your settings or your review lessons. To remove them too, d
 | `SKILL.md` | the workflow and the guide contract that Claude follows |
 | `references/` | the rules that each step reads: intake, modes, writing, voice, layout, evidence, verification |
 | `scripts/` | the fetchers, the extractors, the build and the checks; each script lists its inputs at the top |
+| `agents/` | the small agent type that writes, fixes and edits one part |
 | `assets/` | the part skeletons, the guide stylesheet, and the video brief template and base scene |
 | `.claude-plugin/` | the plugin manifest and the marketplace file that the plugin install reads |
 
