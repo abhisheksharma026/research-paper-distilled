@@ -18,7 +18,7 @@ CONFIG (paths relative to the config file):
   compact_sections         section ids printed in the compact reference style (optional)
   css, chrome              optional overrides for the stylesheet and the Chrome binary
 
-Exit code 1 when the page cap or the true-size check fails.
+Exit code 1 when a check fails. A failed build stays beside the outputs as *.draft.html and *.draft.pdf, and the last good files stay.
 """
 import html, json, os, re, statistics, subprocess, sys, tempfile
 
@@ -36,7 +36,9 @@ def find_chrome(configured=None):
         if shutil.which(name): return shutil.which(name)
     sys.exit('Chrome or Chromium not found: install Google Chrome, or set CHROME_PATH or the "chrome" config key')
 chrome = find_chrome(cfg.get('chrome'))
-out_html, out_pdf = rel(cfg['out_html']), rel(cfg['out_pdf'])
+final_html, final_pdf = rel(cfg['out_html']), rel(cfg['out_pdf'])
+# The build writes drafts beside the final files, and replaces the final files only when every check passes.
+out_html, out_pdf = (re.sub(r'(\.\w+)$', r'.draft\1', f) for f in (final_html, final_pdf))
 anchors = []
 if cfg.get('web_source'):
     pin = json.load(open(os.path.join(rel(cfg['web_source']), 'pages', 'paper.json')))
@@ -176,4 +178,6 @@ for p in range(1, len(final)):
         fails.append(f'page {p} is more than half empty: check new_page_sections and any block too tall to fit')
 print(f'pages: {len(final)} | title size ratio: {ratio:.3f} (true size is about 1.16)')
 for f in fails: print('FAIL', f)
+if fails: print(f'not published: the failed build is {out_pdf} and {out_html}')
+else: os.replace(out_html, final_html); os.replace(out_pdf, final_pdf)
 sys.exit(1 if fails else 0)

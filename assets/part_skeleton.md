@@ -11,7 +11,7 @@ the fragment build.py joins. Delete this paragraph. The HTML skeleton (part_skel
 
 ## 3.4 A task family
 
-*Why this step: one sentence on why the reader needs this section now, from what came before.*
+*One sentence on why the reader needs this section now, from what came before, with no label in front.*
 
 Body text. Inline math such as $C \approx 6ND$ and display math become MathML:
 
